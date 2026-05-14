@@ -5,6 +5,7 @@
   --pin-icon-hover-background: rgb(15 118 110 / 0.12);
   --pin-icon-hover-border-color: rgb(15 118 110 / 0.45);
   --pin-icon-hover-shadow: 0 0 0 0.125em rgb(15 118 110 / 0.18);
+  --pin-icon-hover-svg-fill: #0f766e;
   display: inline-block;
   line-height: 0;
 }
@@ -29,6 +30,10 @@
     background: var(--pin-icon-hover-background);
     border-color: var(--pin-icon-hover-border-color);
     box-shadow: var(--pin-icon-hover-shadow);
+  }
+
+  .icon:hover svg {
+    fill: var(--pin-icon-hover-svg-fill);
   }
 }
 
