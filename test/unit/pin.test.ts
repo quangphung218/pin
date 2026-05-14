@@ -306,6 +306,12 @@ state("status", () => {
 
           expect((component as any).status).toBe((PinModule as any).Status.PINNED);
         });
+
+        then("set pin.status to invalid throws error", () => {
+          expect(() => {
+            (component as any).status = "invalid";
+          }).toThrowError("Invalid status value: invalid");
+        });
       });
     });
   });
