@@ -214,6 +214,12 @@ state("visibility", () => {
 
           expect((component as any).visibility).toBe(Visibility.HIDDEN);
         });
+
+        then("set pin.visibility to invalid throws error", () => {
+          expect(() => {
+            (component as any).visibility = "invalid";
+          }).toThrowError("Invalid visibility value: invalid");
+        });
       });
     });
   });
