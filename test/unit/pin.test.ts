@@ -590,3 +590,40 @@ events("status", () => {
 });
 
 // Gesture
+
+gesture("click", () => {
+  given("Pin is defined in custom element registry", () => {
+    beforeEach(() => {
+      define(Pin.Tag, Pin);
+    });
+
+    and("HTML Template is added to DOM", () => {
+      beforeEach(async () => {
+        await Pin.Template.load("pin.template.html");
+      });
+      afterEach(() => {
+        remove(Pin.Tag);
+      });
+
+      and("a new component is added to DOM", () => {
+        let component: Pin;
+        beforeEach(() => {
+          component = add<Pin>(Pin.Tag);
+        });
+        afterEach(() => {
+          component.remove();
+        });
+
+        then("Gesture.CLICK on div with class icon toggle pin.status from Status.UNPINNED to Status.PINNED and visa versa", () => {
+          const icon = component.root.querySelector("div.icon") as HTMLElement;
+
+          icon.click();
+          expect((component as any).status).toBe((PinModule as any).Status.PINNED);
+
+          icon.click();
+          expect((component as any).status).toBe((PinModule as any).Status.UNPINNED);
+        });
+      });
+    });
+  });
+});
