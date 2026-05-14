@@ -315,7 +315,8 @@ state("status", () => {
 
         then("set pin.status to invalid throws error", () => {
           expect(() => {
-            (component as any).status = "invalid";
+            // @ts-expect-error status only accepts Status values
+            component.status = "invalid";
           }).toThrowError("Invalid status value: invalid");
         });
 

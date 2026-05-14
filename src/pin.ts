@@ -156,8 +156,7 @@ export class Pin extends Component {
   /**
    * @category State
    */
-  public set status(value: Status | null | undefined) {
-    value = value ?? Status.UNPINNED;
+  public set status(value: Status) {
     Validate.status(value);
 
     const previous = this._status;
