@@ -16,4 +16,10 @@ validation("visibility", () => {
       (PinModule as any).Validate.visibility((PinModule as any).Visibility.HIDDEN)
     ).not.toThrow();
   });
+
+  then("Validate.visibility(value) throws error if value is invalid", () => {
+    expect(() => (PinModule as any).Validate.visibility("invalid")).toThrowError(
+      "Invalid visibility value: invalid"
+    );
+  });
 });
