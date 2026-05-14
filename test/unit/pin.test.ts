@@ -252,6 +252,12 @@ operation("visibility", () => {
         then("pin.hide method exists", () => {
           expect(typeof (component as any).hide).toBe("function");
         });
+
+        then("Invoke pin.hide sets pin.visibility to Visibility.HIDDEN", () => {
+          (component as any).hide();
+
+          expect((component as any).visibility).toBe(Visibility.HIDDEN);
+        });
       });
     });
   });
