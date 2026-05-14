@@ -13,7 +13,8 @@ import {
   Attributes,
   Event as PinEvent,
   Visibility,
-  Status
+  Status,
+  Gesture
 } from "./pin.meta.js";
 import { Validate } from "./pin.validation.js";
 
@@ -240,6 +241,14 @@ export class Pin extends Component {
   };
 
   /**
+   * @category Operations
+   * @hidden
+   */
+  private _handleClick = () => {
+    this.toggle();
+  };
+
+  /**
    * @category Events
    */
   public set onhide(listener: EventListener | null) {
@@ -288,12 +297,16 @@ export class Pin extends Component {
    * @category Configuration
    * @hidden
    */
-  protected _addEventListeners = () => {};
+  protected _addEventListeners = () => {
+    this.elements.icon?.addEventListener(Gesture.CLICK, this._handleClick);
+  };
 
   /**
    * Called by the disconnectedCallback prototypical method
    * @category Configuration
    * @hidden
    */
-  protected _removeEventListeners = () => {};
+  protected _removeEventListeners = () => {
+    this.elements.icon?.removeEventListener(Gesture.CLICK, this._handleClick);
+  };
 }
