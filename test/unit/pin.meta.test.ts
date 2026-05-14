@@ -59,6 +59,10 @@ metadata(Metadata.STATE, () => {
     then("Visibility.VISIBLE exists", () => {
       expect((PinModule as any).Visibility.VISIBLE).toBe("visible");
     });
+
+    then("Visibility.HIDDEN exists", () => {
+      expect((PinModule as any).Visibility.HIDDEN).toBe("hidden");
+    });
   });
 });
 
