@@ -27,6 +27,12 @@ validation("status", () => {
       "Invalid status value: invalid"
     );
   });
+
+  then("Validate.status(value) throws error if value is null", () => {
+    expect(() => (PinModule as any).Validate.status(null)).toThrowError(
+      "Invalid status value: null"
+    );
+  });
 });
 
   then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
