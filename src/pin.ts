@@ -140,7 +140,9 @@ export class Pin extends Component {
       });
     previous === Visibility.HIDDEN &&
       value === Visibility.VISIBLE &&
-      this._dispatchEvent(PinEvent.ON_SHOW);
+      this._dispatchEvent(PinEvent.ON_SHOW, {
+        detail: { visibility: value }
+      });
   }
 
   /**
