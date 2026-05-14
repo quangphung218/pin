@@ -139,7 +139,12 @@ export class Pin extends Component {
    * @category State
    */
   public set status(value: Status | null | undefined) {
-    this._status = value ?? Status.UNPINNED;
+    value = value ?? Status.UNPINNED;
+
+    if (value === this._status) return;
+
+    this._status = value;
+    this.setAttribute(Attributes.STATUS, value);
   }
 
   /**
