@@ -76,6 +76,12 @@ export class Pin extends Component {
   private _onhide: EventListener | null = null;
 
   /**
+   * @category Events
+   * @hidden
+   */
+  private _onshow: EventListener | null = null;
+
+  /**
    * @hidden
    */
   constructor() {
@@ -132,6 +138,9 @@ export class Pin extends Component {
       this._dispatchEvent(PinEvent.ON_HIDE, {
         detail: { visibility: value }
       });
+    previous === Visibility.HIDDEN &&
+      value === Visibility.VISIBLE &&
+      this._dispatchEvent(PinEvent.ON_SHOW);
   }
 
   /**
@@ -162,7 +171,13 @@ export class Pin extends Component {
   /**
    * @category Events
    */
-  public set onshow(listener: EventListener | null) {}
+  public set onshow(listener: EventListener | null) {
+    this._onshow &&
+      this.removeEventListener(PinEvent.ON_SHOW, this._onshow);
+
+    this._onshow = listener;
+    this._onshow && this.addEventListener(PinEvent.ON_SHOW, this._onshow);
+  }
 
   /**
    * Called by the connectedCallback prototypical method
