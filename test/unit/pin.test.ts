@@ -107,6 +107,12 @@ composition(Composition.TEMPLATE, () => {
             component.root.querySelector("div.icon svg.unpinned")
           ).not.toBeNull();
         });
+
+        then("div.icon contains svg.pinned", () => {
+          expect(
+            component.root.querySelector("div.icon svg.pinned")
+          ).not.toBeNull();
+        });
       });
     });
   });
