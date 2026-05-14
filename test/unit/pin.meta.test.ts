@@ -69,6 +69,12 @@ metadata(Metadata.STATE, () => {
       expect((PinModule as any).Visibility.HIDDEN).toBe("hidden");
     });
   });
+
+  and("Status imported", () => {
+    then("Status exists", () => {
+      expect((PinModule as any).Status).toBeDefined();
+    });
+  });
 });
 
 // Operation
