@@ -322,6 +322,10 @@ events("visibility", () => {
 
           expect(detail).toEqual({ visibility: Visibility.HIDDEN });
         });
+
+        then("pin.onshow setter exists", () => {
+          expect(hasSetter(component, "onshow")).toBeTrue();
+        });
       });
     });
   });
