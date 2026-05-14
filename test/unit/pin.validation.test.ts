@@ -9,6 +9,12 @@ validation("status", () => {
   then("Validate.status static method exists", () => {
     expect(typeof (PinModule as any).Validate?.status).toBe("function");
   });
+
+  then("Validate.status(value) accepts Status.PINNED", () => {
+    expect(() =>
+      (PinModule as any).Validate.status((PinModule as any).Status.PINNED)
+    ).not.toThrow();
+  });
 });
 
   then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
