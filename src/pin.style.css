@@ -2,6 +2,9 @@
   Host Element Styles
 ======================= */
 :host {
+  --pin-icon-hover-background: rgb(15 118 110 / 0.12);
+  --pin-icon-hover-border-color: rgb(15 118 110 / 0.45);
+  --pin-icon-hover-shadow: 0 0 0 0.125em rgb(15 118 110 / 0.18);
   display: inline-block;
   line-height: 0;
 }
@@ -12,10 +15,21 @@
 
 .icon {
   align-items: center;
+  border: 0.0625em solid transparent;
+  border-radius: 0.2em;
+  box-sizing: border-box;
   display: inline-flex;
   height: 1em;
   justify-content: center;
   width: 1em;
+}
+
+@media (hover: hover) {
+  .icon:hover {
+    background: var(--pin-icon-hover-background);
+    border-color: var(--pin-icon-hover-border-color);
+    box-shadow: var(--pin-icon-hover-shadow);
+  }
 }
 
 svg {
