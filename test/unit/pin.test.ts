@@ -410,6 +410,10 @@ operation("status", () => {
 
           expect((component as any).status).toBe((PinModule as any).Status.UNPINNED);
         });
+
+        then("pin.toggle method exists", () => {
+          expect(typeof (component as any).toggle).toBe("function");
+        });
       });
     });
   });
