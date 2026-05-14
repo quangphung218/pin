@@ -101,9 +101,11 @@ export class Pin extends Component {
    * @category State
    */
   public set visibility(value: Visibility | null | undefined) {
+    value = value ?? Visibility.VISIBLE;
+
     if (value === this._visibility) return;
 
-    this._visibility = value as Visibility;
+    this._visibility = value;
   }
 
   /**
