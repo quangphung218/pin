@@ -10,4 +10,10 @@ validation("visibility", () => {
       (PinModule as any).Validate.visibility((PinModule as any).Visibility.VISIBLE)
     ).not.toThrow();
   });
+
+  then("Validate.visibility(value) accepts Visibility.HIDDEN", () => {
+    expect(() =>
+      (PinModule as any).Validate.visibility((PinModule as any).Visibility.HIDDEN)
+    ).not.toThrow();
+  });
 });
