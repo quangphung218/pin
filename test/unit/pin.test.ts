@@ -258,6 +258,10 @@ operation("visibility", () => {
 
           expect((component as any).visibility).toBe(Visibility.HIDDEN);
         });
+
+        then("pin.show method exists", () => {
+          expect(typeof (component as any).show).toBe("function");
+        });
       });
     });
   });
