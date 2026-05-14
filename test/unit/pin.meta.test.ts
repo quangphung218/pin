@@ -108,6 +108,10 @@ metadata(Metadata.OPERATION, () => {
       then("Operation.PIN exists", () => {
         expect((Operation as any).PIN).toBe("pin");
       });
+
+      then("Operation.UNPIN exists", () => {
+        expect((Operation as any).UNPIN).toBe("unpin");
+      });
     });
   });
 });
