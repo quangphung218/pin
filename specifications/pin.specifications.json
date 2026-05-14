@@ -57,7 +57,7 @@
       "default": "unpinned",
       "readonly": false,
       "attribute": {
-        "optional": true
+        "optional": false
       }
     }
   },
