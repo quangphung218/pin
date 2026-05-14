@@ -318,6 +318,12 @@ state("status", () => {
             (component as any).status = "invalid";
           }).toThrowError("Invalid status value: invalid");
         });
+
+        then("set pin.status to null throws error", () => {
+          expect(() => {
+            component.status = null;
+          }).toThrowError("Invalid status value: null");
+        });
       });
     });
   });
