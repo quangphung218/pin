@@ -105,7 +105,7 @@ Expected: clean `main`, remote `origin` points to `https://github.com/quangphung
 
 **Files:** no source changes.
 
-- [ ] **Step 1: Install dependencies**
+- [x] **Step 1: Install dependencies**
 
 Run:
 
@@ -115,7 +115,7 @@ npm install
 
 Expected: dependencies install and `package-lock.json` is created or updated if npm requires it.
 
-- [ ] **Step 2: Run baseline test**
+- [x] **Step 2: Run baseline test**
 
 Run:
 
@@ -125,7 +125,7 @@ npm test
 
 Expected: scaffold tests pass before any component rename.
 
-- [ ] **Step 3: Commit lockfile if created or changed**
+- [x] **Step 3: Commit lockfile if created or changed**
 
 Run:
 
@@ -136,6 +136,8 @@ git commit -m "PACKAGE: Add npm lockfile"
 ```
 
 Expected: commit only if `package-lock.json` exists as a new or modified file. If there is no lockfile change, skip this commit.
+
+**Result:** `npm install` completed successfully and created `package-lock.json`. `npm test` completed successfully with `TOTAL: 23 SUCCESS`. The lockfile was committed as `d6083f4 PACKAGE: Add npm lockfile`.
 
 ## Task 3: Add Design And Strict Plan
 
