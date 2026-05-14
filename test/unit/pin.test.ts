@@ -114,6 +114,12 @@ composition(Composition.TEMPLATE, () => {
             component.root.querySelector("div.icon svg.pinned")
           ).not.toBeNull();
         });
+
+        then("pin.elements.icon is a cached reference to the div with class icon", () => {
+          expect((component as any).elements.icon).toBe(
+            component.root.querySelector("div.icon")
+          );
+        });
       });
     });
   });
