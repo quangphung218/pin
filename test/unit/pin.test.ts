@@ -532,6 +532,15 @@ events("status", () => {
         then("pin.onpin setter exists", () => {
           expect(hasSetter(component, "onpin")).toBeTrue();
         });
+
+        then("pin.onpin listener is called when pin.status changes from Status.UNPINNED to Status.PINNED", () => {
+          let called = false;
+          (component as any).onpin = () => (called = true);
+
+          (component as any).status = (PinModule as any).Status.PINNED;
+
+          expect(called).toBeTrue();
+        });
       });
     });
   });
