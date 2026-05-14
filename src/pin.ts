@@ -193,7 +193,9 @@ export class Pin extends Component {
   /**
    * @category Operations
    */
-  public pin = () => {};
+  public pin = () => {
+    this.status = Status.PINNED;
+  };
 
   /**
    * @category Events
