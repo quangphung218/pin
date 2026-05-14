@@ -6,6 +6,10 @@
   line-height: 0;
 }
 
+:host([visibility="hidden"]) {
+  display: none;
+}
+
 .icon {
   align-items: center;
   display: inline-flex;
