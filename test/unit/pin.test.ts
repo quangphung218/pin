@@ -541,6 +541,17 @@ events("status", () => {
 
           expect(called).toBeTrue();
         });
+
+        then("When pin.onpin listener is called then it is called with { detail: { status: Status.PINNED } }", () => {
+          let detail: any;
+          (component as any).onpin = (event: CustomEvent) => {
+            detail = event.detail;
+          };
+
+          (component as any).status = (PinModule as any).Status.PINNED;
+
+          expect(detail).toEqual({ status: (PinModule as any).Status.PINNED });
+        });
       });
     });
   });
