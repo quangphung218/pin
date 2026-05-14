@@ -414,6 +414,14 @@ operation("status", () => {
         then("pin.toggle method exists", () => {
           expect(typeof (component as any).toggle).toBe("function");
         });
+
+        then("Invoke pin.toggle toggles pin.status from Status.UNPINNED to Status.PINNED and visa versa", () => {
+          (component as any).toggle();
+          expect((component as any).status).toBe((PinModule as any).Status.PINNED);
+
+          (component as any).toggle();
+          expect((component as any).status).toBe((PinModule as any).Status.UNPINNED);
+        });
       });
     });
   });
