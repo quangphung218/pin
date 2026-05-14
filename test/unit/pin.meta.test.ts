@@ -6,6 +6,7 @@ import {
   Event,
   Gesture
 } from "@quangphung218/pin";
+import * as PinModule from "@quangphung218/pin";
 
 // Tag
 metadata(Metadata.TAG, () => {
@@ -47,6 +48,12 @@ metadata(Metadata.STATE, () => {
       then("State is an object", () => {
         expect(typeof State).toBe("object");
       });
+    });
+  });
+
+  and("Visibility imported", () => {
+    then("Visibility exists", () => {
+      expect((PinModule as any).Visibility).toBeDefined();
     });
   });
 });
