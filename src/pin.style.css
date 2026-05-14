@@ -31,3 +31,7 @@ svg {
 .pinned {
   fill: currentColor;
 }
+
+:host([status="unpinned"]) .pinned {
+  display: none;
+}
