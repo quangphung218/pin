@@ -104,6 +104,10 @@ metadata(Metadata.OPERATION, () => {
       then("Operation.SHOW exists", () => {
         expect((Operation as any).SHOW).toBe("show");
       });
+
+      then("Operation.PIN exists", () => {
+        expect((Operation as any).PIN).toBe("pin");
+      });
     });
   });
 });
