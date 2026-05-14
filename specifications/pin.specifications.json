@@ -1,0 +1,177 @@
+{
+  "$schema": "./component.specification.schema.json",
+  "Component": "Pin",
+  "Package": "pin",
+  "Description": "Pin is a web component that represents a pinned or unpinned control that can be shown, hidden, pinned, unpinned, or toggled.",
+  "Tag": "pin-button",
+  "Composition": {
+    "template": {
+      "description": "Root template for the pin custom element.",
+      "type": "template",
+      "id": "pin-button",
+      "contains": ["div.icon"]
+    },
+    "div.icon": {
+      "description": "Interactive icon container for pin state presentation and gestures.",
+      "type": "div",
+      "class": "icon",
+      "cached": true,
+      "contains": ["svg.unpinned", "svg.pinned"]
+    },
+    "svg.unpinned": {
+      "description": "Icon shown when the pin status is unpinned.",
+      "type": "svg",
+      "class": "unpinned",
+      "cached": true,
+      "attributes": {
+        "viewBox": "0 0 24 24",
+        "aria-hidden": "true"
+      }
+    },
+    "svg.pinned": {
+      "description": "Icon shown when the pin status is pinned.",
+      "type": "svg",
+      "class": "pinned",
+      "cached": true,
+      "attributes": {
+        "viewBox": "0 0 24 24",
+        "aria-hidden": "true"
+      }
+    }
+  },
+  "States": {
+    "visibility": {
+      "type": "Visibility",
+      "description": "Whether the pin is visible or hidden.",
+      "values": ["visible", "hidden"],
+      "default": "visible",
+      "readonly": false,
+      "attribute": {
+        "optional": true
+      }
+    },
+    "status": {
+      "type": "Status",
+      "description": "Whether the pin is currently pinned or unpinned.",
+      "values": ["unpinned", "pinned"],
+      "default": "unpinned",
+      "readonly": false,
+      "attribute": {
+        "optional": true
+      }
+    }
+  },
+  "Operations": {
+    "hide": {
+      "description": "Hide the pin.",
+      "parameters": [],
+      "returns": "void"
+    },
+    "show": {
+      "description": "Show the pin.",
+      "parameters": [],
+      "returns": "void"
+    },
+    "pin": {
+      "description": "Set the pin status to pinned.",
+      "parameters": [],
+      "returns": "void"
+    },
+    "unpin": {
+      "description": "Set the pin status to unpinned.",
+      "parameters": [],
+      "returns": "void"
+    },
+    "toggle": {
+      "description": "Toggle the pin status between pinned and unpinned.",
+      "parameters": [],
+      "returns": "void"
+    }
+  },
+  "Events": {
+    "onhide": {
+      "description": "Emitted when the pin becomes hidden.",
+      "parameters": [
+        {
+          "name": "detail",
+          "type": "object",
+          "description": "Visibility event payload.",
+          "properties": {
+            "visibility": {
+              "type": "Visibility",
+              "values": ["hidden"],
+              "description": "The visibility state after hiding."
+            }
+          }
+        }
+      ]
+    },
+    "onshow": {
+      "description": "Emitted when the pin becomes visible.",
+      "parameters": [
+        {
+          "name": "detail",
+          "type": "object",
+          "description": "Visibility event payload.",
+          "properties": {
+            "visibility": {
+              "type": "Visibility",
+              "values": ["visible"],
+              "description": "The visibility state after showing."
+            }
+          }
+        }
+      ]
+    },
+    "onpin": {
+      "description": "Emitted when the pin status becomes pinned.",
+      "parameters": [
+        {
+          "name": "detail",
+          "type": "object",
+          "description": "Status event payload.",
+          "properties": {
+            "status": {
+              "type": "Status",
+              "values": ["pinned"],
+              "description": "The status after pinning."
+            }
+          }
+        }
+      ]
+    },
+    "onunpin": {
+      "description": "Emitted when the pin status becomes unpinned.",
+      "parameters": [
+        {
+          "name": "detail",
+          "type": "object",
+          "description": "Status event payload.",
+          "properties": {
+            "status": {
+              "type": "Status",
+              "values": ["unpinned"],
+              "description": "The status after unpinning."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "Gestures": {
+    "click": {
+      "description": "Clicking the icon toggles the pin status.",
+      "triggers": {
+        "operation": "toggle",
+        "condition": "on div.icon click"
+      }
+    },
+    "hover": {
+      "description": "Hovering the icon changes the icon presentation.",
+      "effects": {
+        "properties": ["cursor", "opacity"],
+        "condition": "on div.icon hover"
+      }
+    }
+  }
+}
