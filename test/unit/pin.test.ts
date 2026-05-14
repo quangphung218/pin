@@ -333,6 +333,12 @@ state("status", () => {
             component.status = null;
           }).toThrowError("Invalid status value: null");
         });
+
+        then("set pin.status to undefined throws error", () => {
+          expect(() => {
+            component.status = undefined;
+          }).toThrowError("Invalid status value: undefined");
+        });
       });
     });
   });
