@@ -21,6 +21,12 @@ validation("status", () => {
       (PinModule as any).Validate.status((PinModule as any).Status.UNPINNED)
     ).not.toThrow();
   });
+
+  then("Validate.status(value) throws error if value is invalid", () => {
+    expect(() => (PinModule as any).Validate.status("invalid")).toThrowError(
+      "Invalid status value: invalid"
+    );
+  });
 });
 
   then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
