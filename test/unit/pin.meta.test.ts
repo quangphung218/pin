@@ -139,6 +139,10 @@ metadata(Metadata.EVENT, () => {
       then("Event.ON_SHOW exists", () => {
         expect((Event as any).ON_SHOW).toBe("onshow");
       });
+
+      then("Event.ON_PIN exists", () => {
+        expect((Event as any).ON_PIN).toBe("onpin");
+      });
     });
   });
 });
