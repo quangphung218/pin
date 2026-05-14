@@ -302,6 +302,15 @@ events("visibility", () => {
         then("pin.onhide setter exists", () => {
           expect(hasSetter(component, "onhide")).toBeTrue();
         });
+
+        then("pin.onhide listener is called when pin.visibility changes from Visibility.VISIBLE to Visibility.HIDDEN", () => {
+          let called = false;
+          (component as any).onhide = () => (called = true);
+
+          (component as any).visibility = Visibility.HIDDEN;
+
+          expect(called).toBeTrue();
+        });
       });
     });
   });
