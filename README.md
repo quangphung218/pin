@@ -2,9 +2,9 @@
 
 # Pin
 
-`@quangphung218/pin` is the scaffold for a `Pin` web component published under the `pin-button` custom element tag.
+`@quangphung218/pin` is a `Pin` web component published under the `pin-button` custom element tag.
 
-The canonical component contract is recorded in `specifications/pin.specifications.json`. The current main branch contains the initialized package, metadata, demo, tests, and generated API documentation scaffold only. Pin visibility, status, operations, events, and gestures are specified but not implemented yet.
+The canonical component contract is recorded in `specifications/pin.specifications.json`. The current main branch contains the initialized package, metadata, demo, tests, and generated API documentation. Visibility control is implemented through `visibility`, `hide`, `show`, `onhide`, and `onshow`; status, pin, unpin, toggle, and click behavior remain planned for later feature branches.
 
 ## Install
 
