@@ -15,6 +15,12 @@ validation("status", () => {
       (PinModule as any).Validate.status((PinModule as any).Status.PINNED)
     ).not.toThrow();
   });
+
+  then("Validate.status(value) accepts Status.UNPINNED", () => {
+    expect(() =>
+      (PinModule as any).Validate.status((PinModule as any).Status.UNPINNED)
+    ).not.toThrow();
+  });
 });
 
   then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
