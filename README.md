@@ -34,7 +34,7 @@ The build command compiles the package into `dist/` and copies the component tem
 npm run document
 ```
 
-The documentation command regenerates TypeDoc API documentation in `docs/`.
+The documentation command regenerates TypeDoc API documentation in `docs/api/`.
 
 ## Demo
 
