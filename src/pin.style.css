@@ -35,3 +35,7 @@ svg {
 :host([status="unpinned"]) .pinned {
   display: none;
 }
+
+:host([status="unpinned"]) .unpinned {
+  display: block;
+}
