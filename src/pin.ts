@@ -106,6 +106,9 @@ export class Pin extends Component {
     if (value === this._visibility) return;
 
     this._visibility = value;
+    value === Visibility.VISIBLE
+      ? this.removeAttribute(Attributes.VISIBILITY)
+      : this.setAttribute(Attributes.VISIBILITY, value);
   }
 
   /**
