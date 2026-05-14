@@ -129,7 +129,9 @@ export class Pin extends Component {
 
     previous === Visibility.VISIBLE &&
       value === Visibility.HIDDEN &&
-      this._dispatchEvent(PinEvent.ON_HIDE);
+      this._dispatchEvent(PinEvent.ON_HIDE, {
+        detail: { visibility: value }
+      });
   }
 
   /**
