@@ -98,6 +98,11 @@ export class Pin extends Component {
   }
 
   /**
+   * @category State
+   */
+  public set visibility(value: Visibility | null | undefined) {}
+
+  /**
    * Called by the connectedCallback prototypical method
    * @category Configuration
    * @hidden
