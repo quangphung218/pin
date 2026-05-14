@@ -5,6 +5,7 @@ import {
   Tag,
   CSS,
   Attributes,
+  Event as PinEvent,
   Visibility
 } from "@quangphung218/pin";
 
@@ -275,5 +276,35 @@ operation("visibility", () => {
 });
 
 // Event
+events("visibility", () => {
+  given("Pin is defined in custom element registry", () => {
+    beforeEach(() => {
+      define(Pin.Tag, Pin);
+    });
+
+    and("HTML Template is added to DOM", () => {
+      beforeEach(async () => {
+        await Pin.Template.load("pin.template.html");
+      });
+      afterEach(() => {
+        remove(Pin.Tag);
+      });
+
+      and("a new component is added to DOM", () => {
+        let component: Pin;
+        beforeEach(() => {
+          component = add<Pin>(Pin.Tag);
+        });
+        afterEach(() => {
+          component.remove();
+        });
+
+        then("pin.onhide setter exists", () => {
+          expect(hasSetter(component, "onhide")).toBeTrue();
+        });
+      });
+    });
+  });
+});
 
 // Gesture
