@@ -95,6 +95,10 @@ composition(Composition.TEMPLATE, () => {
         then("component.root contents contains template contents", () => {
           expect(component.root.innerHTML).toContain(template.innerHTML);
         });
+
+        then("pin.root contains div.icon", () => {
+          expect(component.root.querySelector("div.icon")).not.toBeNull();
+        });
       });
     });
   });
