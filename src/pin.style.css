@@ -14,6 +14,16 @@
   display: none;
 }
 
+@media (prefers-color-scheme: dark) {
+  :host {
+    --pin-icon-hover-background: rgb(45 212 191 / 0.16);
+    --pin-icon-hover-border-color: rgb(94 234 212 / 0.5);
+    --pin-icon-hover-shadow: 0 0 0 0.125em rgb(45 212 191 / 0.22);
+    --pin-icon-hover-svg-fill: #5eead4;
+    color: #d1d5db;
+  }
+}
+
 .icon {
   align-items: center;
   border: 0.0625em solid transparent;
