@@ -4,7 +4,8 @@ import {
   Pin,
   Tag,
   CSS,
-  Attributes
+  Attributes,
+  Visibility
 } from "@quangphung218/pin";
 
 // Configuration
@@ -177,6 +178,10 @@ state("visibility", () => {
               "visibility"
             )?.get
           ).toBeDefined();
+        });
+
+        then("pin.visibility getter returns Visibility.VISIBLE", () => {
+          expect((component as any).visibility).toBe(Visibility.VISIBLE);
         });
       });
     });
