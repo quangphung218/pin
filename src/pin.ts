@@ -149,10 +149,15 @@ export class Pin extends Component {
     value = value ?? Status.UNPINNED;
     Validate.status(value);
 
+    const previous = this._status;
     if (value === this._status) return;
 
     this._status = value;
     this.setAttribute(Attributes.STATUS, value);
+
+    previous === Status.UNPINNED &&
+      value === Status.PINNED &&
+      this._dispatchEvent(PinEvent.ON_PIN);
   }
 
   /**
