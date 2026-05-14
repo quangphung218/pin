@@ -7,8 +7,7 @@ import { Component, Template } from "@scalable.software/component";
 import { type Configuration } from "@scalable.software/component";
 
 // Component Metadata
-import { Tag, CSS, Attributes } from "./pin.meta.js";
-import { type Visibility } from "./pin.meta.js";
+import { Tag, CSS, Attributes, Visibility } from "./pin.meta.js";
 
 /**
  * Optional Configuration: required for components with custom layout and style
@@ -61,7 +60,7 @@ export class Pin extends Component {
    * @category State
    * @hidden
    */
-  private _visibility: Visibility | undefined;
+  private _visibility: Visibility = Visibility.VISIBLE;
 
   /**
    * @hidden
