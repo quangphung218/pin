@@ -5,6 +5,25 @@ validation("visibility", () => {
     expect(typeof (PinModule as any).Validate?.visibility).toBe("function");
   });
 
+  then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
+    expect(() =>
+      (PinModule as any).Validate.visibility((PinModule as any).Visibility.VISIBLE)
+    ).not.toThrow();
+  });
+
+  then("Validate.visibility(value) accepts Visibility.HIDDEN", () => {
+    expect(() =>
+      (PinModule as any).Validate.visibility((PinModule as any).Visibility.HIDDEN)
+    ).not.toThrow();
+  });
+
+  then("Validate.visibility(value) throws error if value is invalid", () => {
+    expect(() => (PinModule as any).Validate.visibility("invalid")).toThrowError(
+      "Invalid visibility value: invalid"
+    );
+  });
+});
+
 validation("status", () => {
   then("Validate.status static method exists", () => {
     expect(typeof (PinModule as any).Validate?.status).toBe("function");
@@ -37,25 +56,6 @@ validation("status", () => {
   then("Validate.status(value) throws error if value is undefined", () => {
     expect(() => (PinModule as any).Validate.status(undefined)).toThrowError(
       "Invalid status value: undefined"
-    );
-  });
-});
-
-  then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
-    expect(() =>
-      (PinModule as any).Validate.visibility((PinModule as any).Visibility.VISIBLE)
-    ).not.toThrow();
-  });
-
-  then("Validate.visibility(value) accepts Visibility.HIDDEN", () => {
-    expect(() =>
-      (PinModule as any).Validate.visibility((PinModule as any).Visibility.HIDDEN)
-    ).not.toThrow();
-  });
-
-  then("Validate.visibility(value) throws error if value is invalid", () => {
-    expect(() => (PinModule as any).Validate.visibility("invalid")).toThrowError(
-      "Invalid visibility value: invalid"
     );
   });
 });
