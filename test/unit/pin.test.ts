@@ -566,6 +566,18 @@ events("status", () => {
 
           expect(called).toBeTrue();
         });
+
+        then("When pin.onunpin listener is called then it is called with { detail: { status: Status.UNPINNED } }", () => {
+          let detail: any;
+          (component as any).status = (PinModule as any).Status.PINNED;
+          (component as any).onunpin = (event: CustomEvent) => {
+            detail = event.detail;
+          };
+
+          (component as any).status = (PinModule as any).Status.UNPINNED;
+
+          expect(detail).toEqual({ status: (PinModule as any).Status.UNPINNED });
+        });
       });
     });
   });
