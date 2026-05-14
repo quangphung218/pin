@@ -207,7 +207,9 @@ export class Pin extends Component {
   /**
    * @category Operations
    */
-  public toggle = () => {};
+  public toggle = () => {
+    this.status === Status.PINNED ? this.unpin() : this.pin();
+  };
 
   /**
    * @category Events
