@@ -273,6 +273,12 @@ state("status", () => {
         then("status attribute exists", () => {
           expect(component.hasAttribute((PinModule as any).Attributes.STATUS)).toBeTrue();
         });
+
+        then("status attribute is Status.UNPINNED", () => {
+          expect(component.getAttribute((PinModule as any).Attributes.STATUS)).toBe(
+            (PinModule as any).Status.UNPINNED
+          );
+        });
       });
     });
   });
