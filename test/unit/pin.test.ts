@@ -399,6 +399,10 @@ operation("status", () => {
 
           expect((component as any).status).toBe((PinModule as any).Status.PINNED);
         });
+
+        then("pin.unpin method exists", () => {
+          expect(typeof (component as any).unpin).toBe("function");
+        });
       });
     });
   });
