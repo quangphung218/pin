@@ -67,6 +67,10 @@
     border-color: rgb(94 234 212 / 0.65);
     box-shadow: 0 0 0 0.125em rgb(94 234 212 / 0.24);
   }
+
+  .icon:hover svg {
+    fill: #99f6e4;
+  }
 }
 
 svg {
