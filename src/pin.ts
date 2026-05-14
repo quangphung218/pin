@@ -200,7 +200,9 @@ export class Pin extends Component {
   /**
    * @category Operations
    */
-  public unpin = () => {};
+  public unpin = () => {
+    this.status = Status.UNPINNED;
+  };
 
   /**
    * @category Events
