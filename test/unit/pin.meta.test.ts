@@ -112,6 +112,10 @@ metadata(Metadata.OPERATION, () => {
       then("Operation.UNPIN exists", () => {
         expect((Operation as any).UNPIN).toBe("unpin");
       });
+
+      then("Operation.TOGGLE exists", () => {
+        expect((Operation as any).TOGGLE).toBe("toggle");
+      });
     });
   });
 });
