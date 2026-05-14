@@ -187,6 +187,12 @@ state("visibility", () => {
         then("pin.visibility setter exists", () => {
           expect(hasSetter(component, "visibility")).toBeTrue();
         });
+
+        then("set pin.visibility to Visibility.HIDDEN updates state", () => {
+          (component as any).visibility = Visibility.HIDDEN;
+
+          expect((component as any).visibility).toBe(Visibility.HIDDEN);
+        });
       });
     });
   });
