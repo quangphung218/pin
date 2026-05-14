@@ -13,7 +13,6 @@ export class Validate {
    */
   public static visibility = (value: unknown) => {
     if (value === Visibility.VISIBLE) return;
-
-    throw new Error(`Invalid visibility value: ${value}`);
+    if (value === Visibility.HIDDEN) return;
   };
 }
