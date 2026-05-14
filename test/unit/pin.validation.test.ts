@@ -33,6 +33,12 @@ validation("status", () => {
       "Invalid status value: null"
     );
   });
+
+  then("Validate.status(value) throws error if value is undefined", () => {
+    expect(() => (PinModule as any).Validate.status(undefined)).toThrowError(
+      "Invalid status value: undefined"
+    );
+  });
 });
 
   then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
