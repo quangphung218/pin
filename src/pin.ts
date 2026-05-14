@@ -125,7 +125,9 @@ export class Pin extends Component {
   /**
    * @category Operations
    */
-  public show = () => {};
+  public show = () => {
+    this.visibility = Visibility.VISIBLE;
+  };
 
   /**
    * Called by the connectedCallback prototypical method
