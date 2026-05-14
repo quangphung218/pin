@@ -160,6 +160,11 @@ export class Pin extends Component {
   }
 
   /**
+   * @category Events
+   */
+  public set onshow(listener: EventListener | null) {}
+
+  /**
    * Called by the connectedCallback prototypical method
    * @category Configuration
    * @hidden
