@@ -117,7 +117,10 @@ export class Pin extends Component {
    */
   protected _attributeHandlers = {
     [Attributes.VISIBILITY]: (value: Visibility) => (this.visibility = value),
-    [Attributes.STATUS]: (value: Status) => (this.status = value)
+    [Attributes.STATUS]: (value: Status | null) =>
+      value == null
+        ? this.setAttribute(Attributes.STATUS, this._status)
+        : (this.status = value)
   };
 
   /**
