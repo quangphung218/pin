@@ -104,6 +104,10 @@ metadata(Metadata.EVENT, () => {
       then("Event.ON_HIDE exists", () => {
         expect((Event as any).ON_HIDE).toBe("onhide");
       });
+
+      then("Event.ON_SHOW exists", () => {
+        expect((Event as any).ON_SHOW).toBe("onshow");
+      });
     });
   });
 });
