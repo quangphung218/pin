@@ -505,4 +505,36 @@ events("visibility", () => {
   });
 });
 
+
+events("status", () => {
+  given("Pin is defined in custom element registry", () => {
+    beforeEach(() => {
+      define(Pin.Tag, Pin);
+    });
+
+    and("HTML Template is added to DOM", () => {
+      beforeEach(async () => {
+        await Pin.Template.load("pin.template.html");
+      });
+      afterEach(() => {
+        remove(Pin.Tag);
+      });
+
+      and("a new component is added to DOM", () => {
+        let component: Pin;
+        beforeEach(() => {
+          component = add<Pin>(Pin.Tag);
+        });
+        afterEach(() => {
+          component.remove();
+        });
+
+        then("pin.onpin setter exists", () => {
+          expect(hasSetter(component, "onpin")).toBeTrue();
+        });
+      });
+    });
+  });
+});
+
 // Gesture
