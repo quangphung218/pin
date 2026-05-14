@@ -8,6 +8,7 @@ import { type Configuration } from "@scalable.software/component";
 
 // Component Metadata
 import { Tag, CSS, Attributes, Visibility } from "./pin.meta.js";
+import { Validate } from "./pin.validation.js";
 
 /**
  * Optional Configuration: required for components with custom layout and style
@@ -104,6 +105,7 @@ export class Pin extends Component {
    */
   public set visibility(value: Visibility | null | undefined) {
     value = value ?? Visibility.VISIBLE;
+    Validate.visibility(value);
 
     if (value === this._visibility) return;
 
