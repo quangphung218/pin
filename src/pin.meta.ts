@@ -61,7 +61,8 @@ export type Visibility = (typeof Visibility)[keyof typeof Visibility];
  * @enum
  */
 export const Status = {
-  PINNED: "pinned"
+  PINNED: "pinned",
+  UNPINNED: "unpinned"
 } as const;
 
 /**
