@@ -100,6 +100,10 @@ metadata(Metadata.EVENT, () => {
       then("Event is an object", () => {
         expect(typeof Event).toBe("object");
       });
+
+      then("Event.ON_HIDE exists", () => {
+        expect((Event as any).ON_HIDE).toBe("onhide");
+      });
     });
   });
 });
