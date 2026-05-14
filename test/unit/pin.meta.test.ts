@@ -74,6 +74,10 @@ metadata(Metadata.STATE, () => {
     then("Status exists", () => {
       expect((PinModule as any).Status).toBeDefined();
     });
+
+    then("Status.PINNED exists", () => {
+      expect((PinModule as any).Status.PINNED).toBe("pinned");
+    });
   });
 });
 
