@@ -183,6 +183,10 @@ state("visibility", () => {
         then("pin.visibility getter returns Visibility.VISIBLE", () => {
           expect((component as any).visibility).toBe(Visibility.VISIBLE);
         });
+
+        then("pin.visibility setter exists", () => {
+          expect(hasSetter(component, "visibility")).toBeTrue();
+        });
       });
     });
   });
