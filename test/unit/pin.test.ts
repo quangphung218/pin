@@ -279,6 +279,10 @@ state("status", () => {
             (PinModule as any).Status.UNPINNED
           );
         });
+
+        then("pin.status setter exists", () => {
+          expect(hasSetter(component, "status")).toBeTrue();
+        });
       });
     });
   });
