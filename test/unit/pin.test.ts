@@ -283,6 +283,12 @@ state("status", () => {
         then("pin.status setter exists", () => {
           expect(hasSetter(component, "status")).toBeTrue();
         });
+
+        then("set pin.status to Status.PINNED updates state", () => {
+          (component as any).status = (PinModule as any).Status.PINNED;
+
+          expect((component as any).status).toBe((PinModule as any).Status.PINNED);
+        });
       });
     });
   });
