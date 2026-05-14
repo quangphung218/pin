@@ -118,7 +118,9 @@ export class Pin extends Component {
   /**
    * @category Operations
    */
-  public hide = () => {};
+  public hide = () => {
+    this.visibility = Visibility.HIDDEN;
+  };
 
   /**
    * Called by the connectedCallback prototypical method
