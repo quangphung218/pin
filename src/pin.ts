@@ -138,6 +138,11 @@ export class Pin extends Component {
   /**
    * @category State
    */
+  public set status(value: Status | null | undefined) {}
+
+  /**
+   * @category State
+   */
   public set visibility(value: Visibility | null | undefined) {
     value = value ?? Visibility.VISIBLE;
     Validate.visibility(value);
