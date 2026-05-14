@@ -130,6 +130,11 @@ export class Pin extends Component {
   };
 
   /**
+   * @category Events
+   */
+  public set onhide(listener: EventListener | null) {}
+
+  /**
    * Called by the connectedCallback prototypical method
    * @category Configuration
    * @hidden
