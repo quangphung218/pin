@@ -143,6 +143,10 @@ metadata(Metadata.EVENT, () => {
       then("Event.ON_PIN exists", () => {
         expect((Event as any).ON_PIN).toBe("onpin");
       });
+
+      then("Event.ON_UNPIN exists", () => {
+        expect((Event as any).ON_UNPIN).toBe("onunpin");
+      });
     });
   });
 });
