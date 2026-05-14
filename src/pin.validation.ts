@@ -12,7 +12,8 @@ export class Validate {
    * @category Validation
    */
   public static visibility = (value: unknown) => {
-    if (value === Visibility.VISIBLE) return;
-    if (value === Visibility.HIDDEN) return;
+    if (Object.values(Visibility).includes(value as Visibility)) return;
+
+    throw new Error(`Invalid visibility value: ${value}`);
   };
 }
