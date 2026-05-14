@@ -5,6 +5,12 @@ validation("visibility", () => {
     expect(typeof (PinModule as any).Validate?.visibility).toBe("function");
   });
 
+validation("status", () => {
+  then("Validate.status static method exists", () => {
+    expect(typeof (PinModule as any).Validate?.status).toBe("function");
+  });
+});
+
   then("Validate.visibility(value) accepts Visibility.VISIBLE", () => {
     expect(() =>
       (PinModule as any).Validate.visibility((PinModule as any).Visibility.VISIBLE)
