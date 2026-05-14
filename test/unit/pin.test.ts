@@ -336,6 +336,18 @@ events("visibility", () => {
 
           expect(called).toBeTrue();
         });
+
+        then("When pin.onshow listener is called then it is called with { detail: { visibility: Visibility.VISIBLE } }", () => {
+          let detail: any;
+          (component as any).visibility = Visibility.HIDDEN;
+          (component as any).onshow = (event: CustomEvent) => {
+            detail = event.detail;
+          };
+
+          (component as any).visibility = Visibility.VISIBLE;
+
+          expect(detail).toEqual({ visibility: Visibility.VISIBLE });
+        });
       });
     });
   });
