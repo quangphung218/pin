@@ -205,6 +205,11 @@ export class Pin extends Component {
   };
 
   /**
+   * @category Operations
+   */
+  public toggle = () => {};
+
+  /**
    * @category Events
    */
   public set onhide(listener: EventListener | null) {
