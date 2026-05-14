@@ -33,6 +33,11 @@ metadata(Metadata.ATTRIBUTES, () => {
         expect((Attributes as any).VISIBILITY).toBe("visibility");
         expect((State as any).VISIBILITY).toBe("visibility");
       });
+
+      then("Attributes.STATUS and State.STATUS exists", () => {
+        expect((Attributes as any).STATUS).toBe("status");
+        expect((State as any).STATUS).toBe("status");
+      });
     });
   });
 });
