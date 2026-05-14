@@ -5,3 +5,11 @@
   display: inline-block;
   line-height: 0;
 }
+
+.icon {
+  align-items: center;
+  display: inline-flex;
+  height: 1em;
+  justify-content: center;
+  width: 1em;
+}
