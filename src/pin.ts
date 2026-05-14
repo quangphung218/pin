@@ -198,6 +198,11 @@ export class Pin extends Component {
   };
 
   /**
+   * @category Operations
+   */
+  public unpin = () => {};
+
+  /**
    * @category Events
    */
   public set onhide(listener: EventListener | null) {
