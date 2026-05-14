@@ -552,6 +552,10 @@ events("status", () => {
 
           expect(detail).toEqual({ status: (PinModule as any).Status.PINNED });
         });
+
+        then("pin.onunpin setter exists", () => {
+          expect(hasSetter(component, "onunpin")).toBeTrue();
+        });
       });
     });
   });
