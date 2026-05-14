@@ -232,6 +232,43 @@ state("visibility", () => {
   });
 });
 
+
+state("status", () => {
+  given("Pin is defined in custom element registry", () => {
+    beforeEach(() => {
+      define(Pin.Tag, Pin);
+    });
+
+    and("HTML Template is added to DOM", () => {
+      beforeEach(async () => {
+        await Pin.Template.load("pin.template.html");
+      });
+      afterEach(() => {
+        remove(Pin.Tag);
+      });
+
+      and("a new component is added to DOM", () => {
+        let component: Pin;
+        beforeEach(() => {
+          component = add<Pin>(Pin.Tag);
+        });
+        afterEach(() => {
+          component.remove();
+        });
+
+        then("pin.status getter exists", () => {
+          expect(
+            Object.getOwnPropertyDescriptor(
+              Object.getPrototypeOf(component),
+              "status"
+            )?.get
+          ).toBeDefined();
+        });
+      });
+    });
+  });
+});
+
 // Operation
 operation("visibility", () => {
   given("Pin is defined in custom element registry", () => {
