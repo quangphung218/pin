@@ -21,6 +21,8 @@ export class Validate {
    * @category Validation
    */
   public static status = (value: unknown) => {
-    if (value === Status.PINNED || value === Status.UNPINNED) return;
+    if (Object.values(Status).includes(value as Status)) return;
+
+    throw new Error(`Invalid status value: ${value}`);
   };
 }
