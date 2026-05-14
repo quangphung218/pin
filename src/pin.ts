@@ -12,7 +12,8 @@ import {
   CSS,
   Attributes,
   Event as PinEvent,
-  Visibility
+  Visibility,
+  Status
 } from "./pin.meta.js";
 import { Validate } from "./pin.validation.js";
 
@@ -70,6 +71,12 @@ export class Pin extends Component {
   private _visibility: Visibility = Visibility.VISIBLE;
 
   /**
+   * @category State
+   * @hidden
+   */
+  private _status?: Status;
+
+  /**
    * @category Events
    * @hidden
    */
@@ -116,6 +123,13 @@ export class Pin extends Component {
    */
   public get visibility() {
     return this._visibility;
+  }
+
+  /**
+   * @category State
+   */
+  public get status() {
+    return this._status;
   }
 
   /**
