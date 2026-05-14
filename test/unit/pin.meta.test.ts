@@ -27,6 +27,11 @@ metadata(Metadata.ATTRIBUTES, () => {
       then("Attributes is an object", () => {
         expect(typeof Attributes).toBe("object");
       });
+
+      then("Attributes.VISIBILITY and State.VISIBILITY exists", () => {
+        expect((Attributes as any).VISIBILITY).toBe("visibility");
+        expect((State as any).VISIBILITY).toBe("visibility");
+      });
     });
   });
 });
