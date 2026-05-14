@@ -141,6 +141,7 @@ export class Pin extends Component {
    */
   public set status(value: Status | null | undefined) {
     value = value ?? Status.UNPINNED;
+    Validate.status(value);
 
     if (value === this._status) return;
 
