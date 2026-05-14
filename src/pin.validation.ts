@@ -2,7 +2,7 @@
  * @module Pin
  */
 
-import { Visibility } from "./pin.meta.js";
+import { Visibility, Status } from "./pin.meta.js";
 
 /**
  * @category Validation
@@ -15,5 +15,12 @@ export class Validate {
     if (Object.values(Visibility).includes(value as Visibility)) return;
 
     throw new Error(`Invalid visibility value: ${value}`);
+  };
+
+  /**
+   * @category Validation
+   */
+  public static status = (value: unknown) => {
+    throw new Error(`Invalid status value: ${value}`);
   };
 }
