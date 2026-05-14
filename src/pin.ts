@@ -166,6 +166,9 @@ export class Pin extends Component {
       this._dispatchEvent(PinEvent.ON_PIN, {
         detail: { status: value }
       });
+    previous === Status.PINNED &&
+      value === Status.UNPINNED &&
+      this._dispatchEvent(PinEvent.ON_UNPIN);
   }
 
   /**
