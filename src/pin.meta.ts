@@ -45,6 +45,17 @@ export type State = (typeof State)[keyof typeof State];
  * @category Metadata
  * @enum
  */
+export const Visibility = {} as const;
+
+/**
+ * @category Metadata
+ */
+export type Visibility = (typeof Visibility)[keyof typeof Visibility];
+
+/**
+ * @category Metadata
+ * @enum
+ */
 export const Operation = {} as const;
 
 /**
