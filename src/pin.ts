@@ -7,7 +7,13 @@ import { Component, Template } from "@scalable.software/component";
 import { type Configuration } from "@scalable.software/component";
 
 // Component Metadata
-import { Tag, CSS, Attributes, Visibility } from "./pin.meta.js";
+import {
+  Tag,
+  CSS,
+  Attributes,
+  Event as PinEvent,
+  Visibility
+} from "./pin.meta.js";
 import { Validate } from "./pin.validation.js";
 
 /**
@@ -64,6 +70,12 @@ export class Pin extends Component {
   private _visibility: Visibility = Visibility.VISIBLE;
 
   /**
+   * @category Events
+   * @hidden
+   */
+  private _onhide: EventListener | null = null;
+
+  /**
    * @hidden
    */
   constructor() {
@@ -107,12 +119,17 @@ export class Pin extends Component {
     value = value ?? Visibility.VISIBLE;
     Validate.visibility(value);
 
+    const previous = this._visibility;
     if (value === this._visibility) return;
 
     this._visibility = value;
     value === Visibility.VISIBLE
       ? this.removeAttribute(Attributes.VISIBILITY)
       : this.setAttribute(Attributes.VISIBILITY, value);
+
+    previous === Visibility.VISIBLE &&
+      value === Visibility.HIDDEN &&
+      this._dispatchEvent(PinEvent.ON_HIDE);
   }
 
   /**
@@ -132,7 +149,13 @@ export class Pin extends Component {
   /**
    * @category Events
    */
-  public set onhide(listener: EventListener | null) {}
+  public set onhide(listener: EventListener | null) {
+    this._onhide &&
+      this.removeEventListener(PinEvent.ON_HIDE, this._onhide);
+
+    this._onhide = listener;
+    this._onhide && this.addEventListener(PinEvent.ON_HIDE, this._onhide);
+  }
 
   /**
    * Called by the connectedCallback prototypical method
