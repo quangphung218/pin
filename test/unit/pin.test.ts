@@ -403,6 +403,13 @@ operation("status", () => {
         then("pin.unpin method exists", () => {
           expect(typeof (component as any).unpin).toBe("function");
         });
+
+        then("Invoke pin.unpin when pin.status is Status.PINNED sets pin.status to Status.UNPINNED", () => {
+          (component as any).status = (PinModule as any).Status.PINNED;
+          (component as any).unpin();
+
+          expect((component as any).status).toBe((PinModule as any).Status.UNPINNED);
+        });
       });
     });
   });
