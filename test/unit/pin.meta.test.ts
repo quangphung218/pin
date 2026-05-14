@@ -81,6 +81,10 @@ metadata(Metadata.OPERATION, () => {
       then("Operation.HIDE exists", () => {
         expect((Operation as any).HIDE).toBe("hide");
       });
+
+      then("Operation.SHOW exists", () => {
+        expect((Operation as any).SHOW).toBe("show");
+      });
     });
   });
 });
