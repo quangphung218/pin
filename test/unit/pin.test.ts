@@ -311,6 +311,17 @@ events("visibility", () => {
 
           expect(called).toBeTrue();
         });
+
+        then("When pin.onhide listener is called then it is called with { detail: { visibility: Visibility.HIDDEN } }", () => {
+          let detail: any;
+          (component as any).onhide = (event: CustomEvent) => {
+            detail = event.detail;
+          };
+
+          (component as any).visibility = Visibility.HIDDEN;
+
+          expect(detail).toEqual({ visibility: Visibility.HIDDEN });
+        });
       });
     });
   });
