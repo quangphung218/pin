@@ -200,6 +200,14 @@ state("visibility", () => {
 
           expect((component as any).visibility).toBe(Visibility.VISIBLE);
         });
+
+        then("set pin.visibility to Visibility.HIDDEN updates attribute", () => {
+          (component as any).visibility = Visibility.HIDDEN;
+
+          expect(component.getAttribute(Attributes.VISIBILITY)).toBe(
+            Visibility.HIDDEN
+          );
+        });
       });
     });
   });
