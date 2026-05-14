@@ -95,6 +95,12 @@ export class Pin extends Component {
   private _onpin: EventListener | null = null;
 
   /**
+   * @category Events
+   * @hidden
+   */
+  private _onunpin: EventListener | null = null;
+
+  /**
    * @hidden
    */
   constructor() {
@@ -255,6 +261,17 @@ export class Pin extends Component {
 
     this._onpin = listener;
     this._onpin && this.addEventListener(PinEvent.ON_PIN, this._onpin);
+  }
+
+  /**
+   * @category Events
+   */
+  public set onunpin(listener: EventListener | null) {
+    this._onunpin &&
+      this.removeEventListener(PinEvent.ON_UNPIN, this._onunpin);
+
+    this._onunpin = listener;
+    this._onunpin && this.addEventListener(PinEvent.ON_UNPIN, this._onunpin);
   }
 
   /**
