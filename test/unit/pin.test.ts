@@ -208,6 +208,12 @@ state("visibility", () => {
             Visibility.HIDDEN
           );
         });
+
+        then("set visibility attribute to Visibility.HIDDEN updates state", () => {
+          component.setAttribute(Attributes.VISIBILITY, Visibility.HIDDEN);
+
+          expect((component as any).visibility).toBe(Visibility.HIDDEN);
+        });
       });
     });
   });
