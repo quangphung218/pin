@@ -100,7 +100,11 @@ export class Pin extends Component {
   /**
    * @category State
    */
-  public set visibility(value: Visibility | null | undefined) {}
+  public set visibility(value: Visibility | null | undefined) {
+    if (value === this._visibility) return;
+
+    this._visibility = value as Visibility;
+  }
 
   /**
    * Called by the connectedCallback prototypical method
