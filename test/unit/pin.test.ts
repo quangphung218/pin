@@ -99,6 +99,12 @@ composition(Composition.TEMPLATE, () => {
         then("pin.root contains div.icon", () => {
           expect(component.root.querySelector("div.icon")).not.toBeNull();
         });
+
+        then("div.icon contains svg.unpinned", () => {
+          expect(
+            component.root.querySelector("div.icon svg.unpinned")
+          ).not.toBeNull();
+        });
       });
     });
   });
