@@ -286,6 +286,14 @@ state("status", () => {
           );
         });
 
+        then("remove status attribute restores Status.UNPINNED attribute", () => {
+          component.removeAttribute((PinModule as any).Attributes.STATUS);
+
+          expect(component.getAttribute((PinModule as any).Attributes.STATUS)).toBe(
+            (PinModule as any).Status.UNPINNED
+          );
+        });
+
         then("pin.status setter exists", () => {
           expect(hasSetter(component, "status")).toBeTrue();
         });
