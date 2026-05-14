@@ -74,7 +74,7 @@ export class Pin extends Component {
    * @category State
    * @hidden
    */
-  private _status?: Status;
+  private _status: Status = Status.UNPINNED;
 
   /**
    * @category Events
