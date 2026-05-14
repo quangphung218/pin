@@ -393,6 +393,12 @@ operation("status", () => {
         then("pin.pin method exists", () => {
           expect(typeof (component as any).pin).toBe("function");
         });
+
+        then("Invoke pin.pin sets pin.status to Status.PINNED", () => {
+          (component as any).pin();
+
+          expect((component as any).status).toBe((PinModule as any).Status.PINNED);
+        });
       });
     });
   });
