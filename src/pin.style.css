@@ -22,6 +22,20 @@
     --pin-icon-hover-svg-fill: #5eead4;
     color: #d1d5db;
   }
+
+  :host([status="pinned"]) {
+    --pin-icon-pinned-background: rgb(45 212 191 / 0.14);
+    --pin-icon-pinned-border-color: rgb(94 234 212 / 0.48);
+    --pin-icon-pinned-shadow: 0 0 0 0.125em rgb(45 212 191 / 0.16);
+    --pin-icon-pinned-svg-fill: #5eead4;
+  }
+
+  :host([status="pinned"]) .icon {
+    background: var(--pin-icon-pinned-background);
+    border-color: var(--pin-icon-pinned-border-color);
+    box-shadow: var(--pin-icon-pinned-shadow);
+    color: var(--pin-icon-pinned-svg-fill);
+  }
 }
 
 .icon {
