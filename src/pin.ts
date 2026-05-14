@@ -116,6 +116,11 @@ export class Pin extends Component {
   }
 
   /**
+   * @category Operations
+   */
+  public hide = () => {};
+
+  /**
    * Called by the connectedCallback prototypical method
    * @category Configuration
    * @hidden
