@@ -11,6 +11,12 @@
     }
   },
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.gitkeep",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "clean.test": "node ./tasks/clean.test.mjs",
     "pretest": "npm run clean.test && tsc --project tsconfig.test.json",
