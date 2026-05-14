@@ -297,6 +297,15 @@ state("status", () => {
             (PinModule as any).Status.PINNED
           );
         });
+
+        then("set status attribute to Status.PINNED updates state", () => {
+          component.setAttribute(
+            (PinModule as any).Attributes.STATUS,
+            (PinModule as any).Status.PINNED
+          );
+
+          expect((component as any).status).toBe((PinModule as any).Status.PINNED);
+        });
       });
     });
   });
