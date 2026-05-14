@@ -168,7 +168,9 @@ export class Pin extends Component {
       });
     previous === Status.PINNED &&
       value === Status.UNPINNED &&
-      this._dispatchEvent(PinEvent.ON_UNPIN);
+      this._dispatchEvent(PinEvent.ON_UNPIN, {
+        detail: { status: value }
+      });
   }
 
   /**
