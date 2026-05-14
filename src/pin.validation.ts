@@ -21,6 +21,8 @@ export class Validate {
    * @category Validation
    */
   public static status = (value: unknown) => {
+    if (value == null) throw new Error(`Invalid status value: ${value}`);
+
     if (Object.values(Status).includes(value as Status)) return;
 
     throw new Error(`Invalid status value: ${value}`);
