@@ -294,6 +294,16 @@ state("status", () => {
           );
         });
 
+        then("remove status attribute when pin.status is Status.PINNED restores Status.PINNED attribute", () => {
+          (component as any).status = (PinModule as any).Status.PINNED;
+          component.removeAttribute((PinModule as any).Attributes.STATUS);
+
+          expect((component as any).status).toBe((PinModule as any).Status.PINNED);
+          expect(component.getAttribute((PinModule as any).Attributes.STATUS)).toBe(
+            (PinModule as any).Status.PINNED
+          );
+        });
+
         then("pin.status setter exists", () => {
           expect(hasSetter(component, "status")).toBeTrue();
         });
