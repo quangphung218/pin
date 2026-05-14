@@ -8,6 +8,7 @@ import {
   Event as PinEvent,
   Visibility
 } from "@quangphung218/pin";
+import * as PinModule from "@quangphung218/pin";
 
 // Configuration
 configuration(Configuration.TAG, () => {
@@ -263,6 +264,10 @@ state("status", () => {
               "status"
             )?.get
           ).toBeDefined();
+        });
+
+        then("pin.status getter returns Status.UNPINNED", () => {
+          expect((component as any).status).toBe((PinModule as any).Status.UNPINNED);
         });
       });
     });
