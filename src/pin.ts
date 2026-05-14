@@ -8,6 +8,7 @@ import { type Configuration } from "@scalable.software/component";
 
 // Component Metadata
 import { Tag, CSS, Attributes } from "./pin.meta.js";
+import { type Visibility } from "./pin.meta.js";
 
 /**
  * Optional Configuration: required for components with custom layout and style
@@ -57,6 +58,12 @@ export class Pin extends Component {
   protected elements: {} = {};
 
   /**
+   * @category State
+   * @hidden
+   */
+  private _visibility: Visibility | undefined;
+
+  /**
    * @hidden
    */
   constructor() {
@@ -83,6 +90,13 @@ export class Pin extends Component {
    * @hidden
    */
   protected _initialize = () => {};
+
+  /**
+   * @category State
+   */
+  public get visibility() {
+    return this._visibility;
+  }
 
   /**
    * Called by the connectedCallback prototypical method
