@@ -4,7 +4,38 @@
 
 `@quangphung218/pin` is a `Pin` web component published under the `pin-button` custom element tag.
 
-The canonical component contract is recorded in `specifications/pin.specifications.json`. The current main branch contains the initialized package, metadata, demo, tests, and generated API documentation. Visibility control is implemented through `visibility`, `hide`, `show`, `onhide`, and `onshow`; pinning control is implemented through `status`, `pin`, `unpin`, `toggle`, and click behavior.
+The canonical component contract is recorded in `specifications/pin.specifications.json`. The current main branch contains the implemented package, metadata, demo, tests, and generated API documentation.
+
+Implemented behavior:
+
+- Visibility control through `visibility`, `hide`, `show`, `onhide`, and `onshow`.
+- Pinning control through `status`, `pin`, `unpin`, `toggle`, `onpin`, and `onunpin`.
+- Click interaction on the icon surface to toggle the pinned state.
+- Hover responsiveness through CSS-only presentation rules.
+- Light and dark theme compatibility through CSS media queries.
+
+## Usage
+
+```html
+<pin-button></pin-button>
+```
+
+```ts
+import { Pin, Status, Visibility } from "@quangphung218/pin";
+
+await Pin.Template.load("pin.template.html");
+customElements.define(Pin.Tag, Pin);
+
+const pin = document.querySelector("pin-button") as Pin;
+
+pin.onpin = (event) => console.log(event);
+pin.onunpin = (event) => console.log(event);
+
+pin.status = Status.PINNED;
+pin.visibility = Visibility.HIDDEN;
+pin.show();
+pin.toggle();
+```
 
 ## Install
 
