@@ -24,7 +24,9 @@
       "class": "unpinned",
       "cached": true,
       "attributes": {
-        "viewBox": "0 0 24 24",
+        "height": "24px",
+        "width": "24px",
+        "viewBox": "0 0 20 20",
         "aria-hidden": "true"
       }
     },
@@ -34,7 +36,9 @@
       "class": "pinned",
       "cached": true,
       "attributes": {
-        "viewBox": "0 0 24 24",
+        "height": "24px",
+        "width": "24px",
+        "viewBox": "0 0 20 20",
         "aria-hidden": "true"
       }
     }
@@ -169,7 +173,7 @@
     "hover": {
       "description": "Hovering the icon changes the icon presentation.",
       "effects": {
-        "properties": ["cursor", "opacity"],
+        "properties": ["background-color", "border-color", "box-shadow", "fill"],
         "condition": "on div.icon hover"
       }
     }
