@@ -2,10 +2,22 @@
   Host Element Styles
 ======================= */
 :host {
-  --pin-icon-hover-background: rgb(15 118 110 / 0.12);
-  --pin-icon-hover-border-color: rgb(15 118 110 / 0.45);
-  --pin-icon-hover-shadow: 0 0 0 0.125em rgb(15 118 110 / 0.18);
-  --pin-icon-hover-svg-fill: #0f766e;
+  --button-background-color: #ffffff;
+  --button-border-color: #d1d1d1;
+  --button-hover-border-color: #4a4a4a;
+  --button-hover-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  --button-pinned-background-color: #e1e1e1;
+  --button-pinned-border-color: #a1a1a1;
+  --button-pinned-hover-background-color: #cacaca;
+  --button-radius: 8px;
+  --button-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  --button-unpinned-hover-background-color: #f3f3f3;
+  --icon-margin: 4px;
+  --icon-size: 40px;
+  --svg-fill-color: #5a5a5a;
+  --svg-hover-fill-color: #404040;
+  --svg-margin: 8px;
+  --svg-size: 24px;
   display: inline-block;
   line-height: 0;
 }
@@ -16,75 +28,64 @@
 
 @media (prefers-color-scheme: dark) {
   :host {
-    --pin-icon-hover-background: rgb(45 212 191 / 0.16);
-    --pin-icon-hover-border-color: rgb(94 234 212 / 0.5);
-    --pin-icon-hover-shadow: 0 0 0 0.125em rgb(45 212 191 / 0.22);
-    --pin-icon-hover-svg-fill: #5eead4;
-    color: #d1d5db;
-  }
-
-  :host([status="pinned"]) {
-    --pin-icon-pinned-background: rgb(45 212 191 / 0.14);
-    --pin-icon-pinned-border-color: rgb(94 234 212 / 0.48);
-    --pin-icon-pinned-shadow: 0 0 0 0.125em rgb(45 212 191 / 0.16);
-    --pin-icon-pinned-svg-fill: #5eead4;
-  }
-
-  :host([status="pinned"]) .icon {
-    background: var(--pin-icon-pinned-background);
-    border-color: var(--pin-icon-pinned-border-color);
-    box-shadow: var(--pin-icon-pinned-shadow);
-    color: var(--pin-icon-pinned-svg-fill);
+    --button-background-color: #1e1e1e;
+    --button-border-color: #3c3c3c;
+    --button-hover-border-color: #cfcfcf;
+    --button-hover-shadow: 0 2px 6px rgba(255, 255, 255, 0.16),
+      0 6px 12px rgba(0, 0, 0, 0.6);
+    --button-pinned-background-color: #333333;
+    --button-pinned-border-color: #555555;
+    --button-pinned-hover-background-color: #3d3d3d;
+    --button-shadow: 0 1px 3px rgba(255, 255, 255, 0.12),
+      0 3px 8px rgba(0, 0, 0, 0.6);
+    --button-unpinned-hover-background-color: #2a2a2a;
+    --svg-fill-color: #cfcfcf;
+    --svg-hover-fill-color: #ffffff;
   }
 }
 
 .icon {
   align-items: center;
-  border: 0.0625em solid transparent;
-  border-radius: 0.2em;
+  background-color: var(--button-background-color);
+  border: 1px solid var(--button-border-color);
+  border-radius: var(--button-radius);
   box-sizing: border-box;
+  box-shadow: var(--button-shadow);
+  cursor: pointer;
   display: inline-flex;
-  height: 1em;
+  height: var(--icon-size);
   justify-content: center;
-  width: 1em;
+  margin: var(--icon-margin);
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  width: var(--icon-size);
 }
 
 @media (hover: hover) {
   .icon:hover {
-    background: var(--pin-icon-hover-background);
-    border-color: var(--pin-icon-hover-border-color);
-    box-shadow: var(--pin-icon-hover-shadow);
+    border-color: var(--button-hover-border-color);
+    box-shadow: var(--button-hover-shadow);
   }
 
   .icon:hover svg {
-    fill: var(--pin-icon-hover-svg-fill);
-  }
-}
-
-@media (prefers-color-scheme: dark) and (hover: hover) {
-  .icon:hover {
-    background: rgb(45 212 191 / 0.22);
-    border-color: rgb(94 234 212 / 0.65);
-    box-shadow: 0 0 0 0.125em rgb(94 234 212 / 0.24);
+    fill: var(--svg-hover-fill-color);
   }
 
-  .icon:hover svg {
-    fill: #99f6e4;
+  :host([status="unpinned"]) .icon:hover {
+    background-color: var(--button-unpinned-hover-background-color);
+  }
+
+  :host([status="pinned"]) .icon:hover {
+    background-color: var(--button-pinned-hover-background-color);
   }
 }
 
 svg {
   display: block;
-  height: 100%;
-  width: 100%;
-}
-
-.unpinned {
-  fill: currentColor;
-}
-
-.pinned {
-  fill: currentColor;
+  fill: var(--svg-fill-color);
+  height: var(--svg-size);
+  margin: var(--svg-margin);
+  transition: fill 0.2s, opacity 0.2s;
+  width: var(--svg-size);
 }
 
 :host([status="unpinned"]) .pinned {
@@ -104,5 +105,6 @@ svg {
 }
 
 :host([status="pinned"]) .icon {
-  color: #0f766e;
+  background-color: var(--button-pinned-background-color);
+  border-color: var(--button-pinned-border-color);
 }
