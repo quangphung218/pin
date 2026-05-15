@@ -109,10 +109,44 @@ composition(Composition.TEMPLATE, () => {
           ).not.toBeNull();
         });
 
+        then("svg.unpinned uses the design viewBox", () => {
+          const svg = component.root.querySelector(
+            "div.icon svg.unpinned"
+          ) as SVGElement;
+
+          expect(svg.getAttribute("viewBox")).toBe("0 0 20 20");
+        });
+
+        then("svg.unpinned uses the design size attributes", () => {
+          const svg = component.root.querySelector(
+            "div.icon svg.unpinned"
+          ) as SVGElement;
+
+          expect(svg.getAttribute("height")).toBe("24px");
+          expect(svg.getAttribute("width")).toBe("24px");
+        });
+
         then("div.icon contains svg.pinned", () => {
           expect(
             component.root.querySelector("div.icon svg.pinned")
           ).not.toBeNull();
+        });
+
+        then("svg.pinned uses the design viewBox", () => {
+          const svg = component.root.querySelector(
+            "div.icon svg.pinned"
+          ) as SVGElement;
+
+          expect(svg.getAttribute("viewBox")).toBe("0 0 20 20");
+        });
+
+        then("svg.pinned uses the design size attributes", () => {
+          const svg = component.root.querySelector(
+            "div.icon svg.pinned"
+          ) as SVGElement;
+
+          expect(svg.getAttribute("height")).toBe("24px");
+          expect(svg.getAttribute("width")).toBe("24px");
         });
 
         then("pin.elements.icon is a cached reference to the div with class icon", () => {
